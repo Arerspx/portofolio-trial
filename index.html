@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Collection - Inspired by Polo RL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            /* Warna Khas Ralph Lauren */
+            --rl-navy: #041E42; /* Navy Blue ikonik */
+            --rl-gold: #C5A059; /* Gold mewah */
+            --rl-white: #ffffff;
+            --rl-bg: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--rl-white);
+            color: #333;
+        }
+
+        /* Typography Ala RL */
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--rl-navy);
+            letter-spacing: 0.5px;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Navbar Simple & Centered */
+        .navbar {
+            background-color: var(--rl-navy);
+            padding: 15px 0;
+        }
+        .nav-link {
+            color: rgba(255,255,255, 0.7) !important;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin: 0 15px;
+        }
+        .nav-link:hover {
+            color: var(--rl-white) !important;
+        }
+
+        /* Hero Section yang "Editorial" */
+        .hero-section {
+            position: relative;
+            height: 85vh; /* Hampir full layar */
+            background-image: url('https://images.unsplash.com/photo-1505022610485-0249ba5b3675?q=80&w=2070&auto=format&fit=crop'); /* Gambar Fashion Outdoor */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center; /* Teks di tengah vertikal */
+            justify-content: flex-start; /* Teks di kiri (bisa diubah center) */
+        }
+        
+        /* Overlay gradient halus biar teks kebaca tapi foto tetep jelas */
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(4,30,66,0.6), rgba(4,30,66,0.1));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding-left: 5%;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-style: italic; /* RL suka pake italic di heading */
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+        
+        .hero-subtitle {
+            font-family: 'Lato', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        /* Tombol Kotak Tegas (Sharp) ala RL */
+        .btn-rl {
+            background-color: var(--rl-white);
+            color: var(--rl-navy);
+            border: 1px solid var(--rl-white);
+            border-radius: 0px !important; /* Gak boleh rounded */
+            padding: 15px 40px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            transition: all 0.4s ease;
+        }
+        .btn-rl:hover {
+            background-color: transparent;
+            color: var(--rl-white);
+        }
+
+        .btn-rl-dark {
+            background-color: var(--rl-navy);
+            color: white;
+            border: 1px solid var(--rl-navy);
+            border-radius: 0px !important;
+            padding: 15px 40px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .btn-rl-dark:hover {
+            background-color: white;
+            color: var(--rl-navy);
+            border-color: var(--rl-navy);
+        }
+
+        /* Grid Collection yang Rapi */
+        .collection-card {
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+        .collection-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .collection-card:hover img {
+            transform: scale(1.05); /* Zoom dikit pas di hover */
+        }
+        .collection-text {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            background-color: white;
+            padding: 15px 30px;
+            width: 80%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Shadow halus, bukan kasar */
+        }
+        .collection-text h4 {
+            font-size: 1.2rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Title yang Klasik */
+        .section-header {
+            text-align: center;
+            padding: 80px 0 40px 0;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .section-header hr {
+            width: 60px;
+            height: 3px;
+            background-color: var(--rl-navy);
+            margin: 0 auto;
+            opacity: 1;
+        }
+
+        /* Countdown Minimalis */
+        .timer-box {
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            background: white;
+        }
+        .timer-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--rl-navy);
+        }
+        .timer-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            background-color: var(--rl-navy);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        footer a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin: 0 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container justify-content-center">
+            <a class="navbar-brand" href="#">[BRAND KAMU]</a>
+            </div>
+    </nav>
+    <div class="bg-light py-2 d-none d-md-block border-bottom">
+        <div class="container d-flex justify-content-center">
+            <a href="#" class="nav-link text-dark">Men</a>
+            <a href="#" class="nav-link text-dark">Women</a>
+            <a href="#" class="nav-link text-dark">Kids</a>
+            <a href="#" class="nav-link text-dark">Home</a>
+            <a href="#" class="nav-link text-dark" style="color: var(--rl-navy) !important;">The Launch</a>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <span class="hero-subtitle">Fall / Winter 2025 Collection</span>
+            <h1 class="hero-title">Timeless <br> Elegance.</h1>
+            <p class="mb-4 text-white-50" style="max-width: 400px;">Kemewahan dalam kesederhanaan. Temukan koleksi terbaru yang mendefinisikan kembali gaya klasik modern.</p>
+            <a href="#preview" class="btn btn-rl">Explore The Collection</a>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-md-4 text-center text-md-start">
+                    <h3 class="mb-0">The Launch Event</h3>
+                    <p class="text-muted">21 September 2025</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="row g-2">
+                        <div class="col-3"><div class="timer-box"><div class="timer-number" id="days">00</div><div class="timer-label">Days</div></div></div>
+                        <div class="col-3"><div class="timer-box"><div class="timer-number" id="hours">00</div><div class="timer-label">Hours</div></div></div>
+                        <div class="col-3"><div class="timer-box"><div class="timer-number" id="minutes">00</div><div class="timer-label">Mins</div></div></div>
+                        <div class="col-3"><div class="timer-box"><div class="timer-number" id="seconds">00</div><div class="timer-label">Secs</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="preview" class="pb-5">
+        <div class="container">
+            <div class="section-header">
+                <h2>The World of [Brand Kamu]</h2>
+                <hr>
+                <p class="mt-3 text-muted">Curated styles for the modern individual.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="collection-card">
+                        <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?q=80&w=1995&auto=format&fit=crop" alt="Man Fashion">
+                        <div class="collection-text">
+                            <h4>Gentlemen's Corner</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="collection-card">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=2020&auto=format&fit=crop" alt="Woman Fashion">
+                        <div class="collection-text">
+                            <h4>Ladies' Elegance</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="collection-card" style="height: 400px;">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop" alt="Accessories">
+                        <div class="collection-text">
+                            <h4>Signature Accessories</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light py-5 border-top">
+        <div class="container text-center" style="max-width: 600px;">
+            <h3 class="mb-3" style="font-style: italic;">Be the first to know.</h3>
+            <p class="text-muted mb-4">Daftar untuk mendapatkan update eksklusif tentang peluncuran produk dan cerita di balik layar.</p>
+            <form class="d-flex">
+                <input type="email" class="form-control rounded-0 border-dark" placeholder="Enter your email address">
+                <button class="btn btn-rl-dark rounded-0 ms-2">Sign Up</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h4 class="mb-4">[BRAND KAMU]</h4>
+            <div class="mb-4">
+                <a href="#">Our Story</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Customer Service</a>
+            </div>
+            <small class="text-white-50">&copy; 2025 [Brand Kamu] Corporation. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Script Hitung Mundur (Sama kayak sebelumnya)
+        const launchDate = new Date("Sep 21, 2025 10:00:00").getTime();
+        const updateCountdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
